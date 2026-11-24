@@ -1,0 +1,637 @@
+/* =====================================================================
+   Tela do cardápio (/cardapio)
+   Reaproveita do globals.css: --u, --start-* (cor do botão, offsets e
+   tamanho máximo das decorações, duração) e a classe .start-decor.
+   As variáveis abaixo ficam escopadas em .menu-screen.
+
+   Medidas calibradas sobre a referência (portrait): 1u = 1% da largura.
+   ===================================================================== */
+
+.menu-screen {
+  /* Cores */
+  --menu-bg: #fffbe3;
+  --menu-surface: #ffffff;
+  --menu-text: #111111;
+  --menu-line: #5a5a5a;
+  --menu-category-bg: linear-gradient(180deg, #ffffff, #f6f0cf);
+  --menu-category-active: var(--start-bg);
+  --menu-confirm-bg: #2f8f5b;
+  --menu-confirm-bg-active: #236b43;
+  --menu-label-bg: #c8cfda;
+  --menu-label-text: #ffffff;
+  --menu-empty-color: #7d838c;
+  --menu-overlay: rgb(0 0 0 / 55%);
+  --menu-card-scrim: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
+  --menu-size-empty: #c8cfda;
+
+  /* Decorações do cabeçalho (ajuste fino conforme a arte) */
+  --menu-tomato-factor: 42;
+  --menu-leaf-factor: 47;
+  /* Deslocamentos (proporção do tamanho da própria imagem). Negativo =
+     a imagem sai da tela. Ajuste x/y de cada uma separadamente. */
+  --menu-tomato-offset-x: -0.24;
+  --menu-tomato-offset-y: -0.4;
+  /* Folha: offsets mais negativos cortam mais a imagem, o que garante
+     que o canto do cabeçalho fique todo coberto pela folha. */
+  --menu-leaf-offset-x: -0.33;
+  --menu-leaf-offset-y: -0.325;
+
+  /* Cabeçalho */
+  --menu-header-height: clamp(4rem, calc(var(--u) * 27.5), 18rem);
+  --menu-logo-width: clamp(7rem, calc(var(--u) * 36.7), 24rem);
+  --menu-logo-offset: calc(var(--u) * 22);
+
+  /* Área principal */
+  --menu-pad-x: calc(var(--u) * 2.6);
+  --menu-pad-right: calc(var(--u) * 10);
+  --menu-title-top: calc(var(--u) * 13.2);
+  --menu-title-size: clamp(1rem, calc(var(--u) * 4.6), 3.2rem);
+  --menu-title-indent: calc(var(--u) * 2.6);
+  --menu-title-gap: calc(var(--u) * 8.5);
+  --menu-sidebar-width: clamp(5rem, calc(var(--u) * 25.5), 17rem);
+  --menu-nav-pad-right: calc(var(--u) * 4);
+  --menu-nav-gap-x: calc(var(--u) * 7);
+  --menu-line-width: clamp(1px, calc(var(--u) * 0.25), 3px);
+  --menu-line-top: calc(var(--u) * 6.2);
+  --menu-line-bottom: calc(var(--u) * 7.7);
+  --menu-shadow-room: 0.5rem;
+
+  /* Categorias */
+  --menu-category-height: clamp(2rem, calc(var(--u) * 8.3), 5.5rem);
+  --menu-category-gap: calc(var(--u) * 2.3);
+  --menu-category-font: clamp(0.65rem, calc(var(--u) * 2.9), 1.7rem);
+  --menu-category-radius: clamp(0.4rem, calc(var(--u) * 2), 1rem);
+
+  /* Produtos */
+  --menu-card-min: clamp(5rem, calc(var(--u) * 24), 18rem);
+  --menu-card-gap-x: calc(var(--u) * 3.9);
+  --menu-card-gap-y: calc(var(--u) * 2.3);
+  --menu-card-radius: clamp(0.5rem, calc(var(--u) * 3), 1.5rem);
+  --menu-card-name-size: clamp(0.7rem, calc(var(--u) * 2.6), 1.6rem);
+  --menu-card-price-size: clamp(0.65rem, calc(var(--u) * 2.2), 1.4rem);
+  --menu-card-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+  --menu-fade: clamp(1.5rem, calc(var(--u) * 6), 4rem);
+
+  /* Barra "Seu Pedido" */
+  --menu-label-size: clamp(0.5rem, calc(var(--u) * 2.3), 1.2rem);
+  --menu-bar-pad-x: calc(var(--u) * 7);
+  --menu-empty-height: calc(var(--u) * 17.8);
+  --menu-bar-pad-bottom: calc(var(--u) * 1.8);
+  --menu-bar-gap: calc(var(--u) * 2);
+  --menu-order-font: clamp(0.8rem, calc(var(--u) * 3.6), 2.2rem);
+  --menu-order-items-max: clamp(4rem, calc(var(--u) * 18), 14rem);
+  --menu-button-height: clamp(1.75rem, calc(var(--u) * 7.2), 5rem);
+  --menu-button-gap: calc(var(--u) * 5.2);
+  --menu-button-radius: clamp(0.4rem, calc(var(--u) * 2), 1rem);
+
+  /* Modal */
+  --menu-gap: clamp(0.5rem, calc(var(--u) * 2.5), 1.75rem);
+  --menu-radius: 0.875rem;
+  --menu-size-icon: clamp(5rem, calc(var(--u) * 22), 12rem);
+
+  /* Tamanho das decorações só no cabeçalho desta tela */
+  --start-tomato-size: clamp(
+    4rem,
+    calc(var(--u) * var(--menu-tomato-factor)),
+    var(--start-decor-max)
+  );
+  --start-leaf-size: clamp(
+    4rem,
+    calc(var(--u) * var(--menu-leaf-factor)),
+    var(--start-decor-max)
+  );
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--menu-bg);
+  color: var(--menu-text);
+}
+
+/* Landscape: a altura é o limite da unidade base. */
+@media (orientation: landscape) {
+  .menu-screen {
+    --menu-tomato-factor: 32;
+    --menu-leaf-factor: 24;
+    --menu-header-height: clamp(4rem, calc(var(--u) * 18), 12rem);
+    --menu-logo-width: clamp(7rem, calc(var(--u) * 24), 20rem);
+    --menu-logo-offset: calc(var(--u) * 9);
+    --menu-title-top: calc(var(--u) * 6);
+    --menu-card-min: clamp(5rem, calc(var(--u) * 30), 16rem);
+  }
+}
+
+/* ---------- Cabeçalho ---------- */
+.menu-header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: var(--menu-header-height);
+  padding-left: var(--menu-logo-offset);
+  overflow: hidden;
+  background: var(--start-bg);
+}
+
+/* Posição das decorações só no cabeçalho (x e y independentes). */
+.menu-header .start-decor--top-right {
+  top: calc(var(--start-tomato-size) * var(--menu-tomato-offset-y));
+  right: calc(var(--start-tomato-size) * var(--menu-tomato-offset-x));
+}
+
+.menu-header .start-decor--bottom-left {
+  bottom: calc(var(--start-leaf-size) * var(--menu-leaf-offset-y));
+  left: calc(var(--start-leaf-size) * var(--menu-leaf-offset-x));
+}
+
+.menu-logo {
+  position: relative;
+  z-index: 1;
+  width: var(--menu-logo-width);
+  height: auto;
+  max-height: 80%;
+  object-fit: contain;
+  animation: start-pop var(--start-anim-duration)
+    cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* ---------- Área principal ---------- */
+.menu-main {
+  display: grid;
+  grid-template-columns: var(--menu-sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "title products"
+    "nav products";
+  column-gap: var(--menu-nav-gap-x);
+  min-height: 0;
+  padding: var(--menu-title-top) var(--menu-pad-right) 0 var(--menu-pad-x);
+}
+
+/* O box é um "container": o título usa cqw (% da largura da coluna das
+   categorias) e por isso nunca ultrapassa a coluna, em qualquer tela. */
+.menu-title-box {
+  grid-area: title;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  /* Altura fixa: se dependesse do tamanho da fonte, trocar para um título
+     longo (ex.: "Sobremesas") encolheria o box e moveria os botões. */
+  height: var(--menu-title-size);
+  margin-bottom: var(--menu-title-gap);
+  padding-left: var(--menu-title-indent);
+}
+
+.menu-title {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: min(var(--menu-title-size), 18cqw);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Títulos longos (ex.: "Sobremesas", "Pizzas Doces") encolhem mais. */
+.menu-title[data-long="true"] {
+  font-size: min(var(--menu-title-size), 13cqw);
+}
+
+/* A linha vertical começa acima da 1ª categoria e termina logo abaixo
+   da última, em vez de ocupar a altura toda. */
+.menu-nav {
+  grid-area: nav;
+  align-self: start;
+  max-height: 100%;
+  min-height: 0;
+  margin: calc(var(--menu-line-top) * -1) 0 0 calc(var(--menu-shadow-room) * -1);
+  padding: var(--menu-line-top) var(--menu-nav-pad-right)
+    var(--menu-line-bottom) var(--menu-shadow-room);
+  overflow-y: auto;
+  border-right: var(--menu-line-width) solid var(--menu-line);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.menu-categories {
+  display: grid;
+  gap: var(--menu-category-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-category {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--menu-category-height);
+  padding: 0.25rem calc(var(--u) * 1);
+  border-radius: var(--menu-category-radius);
+  background: var(--menu-category-bg);
+  color: var(--menu-text);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: var(--menu-card-shadow);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease;
+}
+
+.menu-category__label {
+  font-size: var(--menu-category-font);
+  white-space: nowrap;
+}
+
+/* Rótulos longos (ex.: "Sobremesas", "Tradicionais") encolhem conforme a
+   largura do botão (cqw), então sempre cabem em uma linha. */
+.menu-category[data-long="true"] .menu-category__label {
+  font-size: min(var(--menu-category-font), 14cqw);
+}
+
+.menu-category[aria-pressed="true"] {
+  background: var(--menu-category-active);
+}
+
+.menu-category:active {
+  transform: scale(0.96);
+}
+
+.menu-category:focus-visible {
+  outline: 0.2rem solid var(--start-button-bg);
+  outline-offset: 0.15rem;
+}
+
+/* ---------- Produtos ---------- */
+.menu-products {
+  grid-area: products;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--menu-card-min), 1fr));
+  align-content: start;
+  gap: var(--menu-card-gap-y) var(--menu-card-gap-x);
+  min-height: 0;
+  /* margem negativa + padding: dá espaço para a sombra dos cards sem
+     deslocar o alinhamento nem ser cortada pelo overflow. */
+  margin: calc(var(--menu-card-gap-y) - 0.25rem) -0.25rem 0;
+  padding: 0.25rem 0.25rem var(--menu-fade);
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* Esmaece a última linha visível, indicando que há mais produtos. */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--menu-fade)),
+    transparent
+  );
+}
+
+.product-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 98 / 90;
+  overflow: hidden;
+  border-radius: var(--menu-card-radius);
+  background: var(--menu-surface);
+  color: #ffffff;
+  text-align: left;
+  box-shadow: var(--menu-card-shadow);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease;
+  animation: menu-fade 350ms ease-out both;
+}
+
+.product-card:active {
+  transform: scale(0.96);
+}
+
+.product-card:focus-visible {
+  outline: 0.25rem solid var(--start-button-bg);
+  outline-offset: 0.2rem;
+}
+
+/* Imagem atrás; reserva espaço embaixo para o texto sobreposto. */
+.product-card__image {
+  object-fit: contain;
+  padding: 6% 6% 30%;
+}
+
+.product-card__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: calc(var(--menu-gap) * 1.5) calc(var(--menu-gap) * 0.8)
+    calc(var(--menu-gap) * 0.8);
+  background: var(--menu-card-scrim);
+}
+
+.product-card__name {
+  font-size: var(--menu-card-name-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.product-card__price {
+  color: var(--start-bg);
+  font-size: var(--menu-card-price-size);
+  font-weight: 800;
+}
+
+/* ---------- Barra "Seu Pedido" ---------- */
+.order-bar {
+  background: var(--menu-surface);
+}
+
+.order-bar__label {
+  margin: 0;
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.8);
+  background: var(--menu-label-bg);
+  color: var(--menu-label-text);
+  font-size: var(--menu-label-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.order-bar__body {
+  display: grid;
+  padding: 0 var(--menu-bar-pad-x) var(--menu-bar-pad-bottom);
+}
+
+/* "Vazio" centralizado (vertical e horizontal) entre o rótulo e a divisória. */
+.order-bar__empty {
+  display: grid;
+  place-items: center;
+  min-height: var(--menu-empty-height);
+  margin: 0;
+  color: var(--menu-empty-color);
+  text-align: center;
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.order-bar__items {
+  display: grid;
+  gap: 0.35rem;
+  max-height: var(--menu-order-items-max);
+  margin: var(--menu-bar-gap) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.order-bar__item,
+.order-bar__total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--menu-gap);
+  margin: 0;
+  font-size: var(--menu-order-font);
+  font-weight: 700;
+}
+
+.order-bar__total {
+  margin: var(--menu-bar-gap) 0;
+  font-weight: 800;
+}
+
+.order-bar__actions {
+  position: relative;
+  display: flex;
+  gap: var(--menu-button-gap);
+  padding-top: calc(var(--u) * 4.6);
+}
+
+/* Divisória um pouco mais estreita que a linha dos botões. */
+.order-bar__actions::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--u) * 1.3) auto;
+  height: var(--menu-line-width);
+  background: var(--menu-line);
+}
+
+.order-button {
+  flex: 1;
+  min-height: var(--menu-button-height);
+  padding: 0.25rem 1rem;
+  border-radius: var(--menu-button-radius);
+  color: var(--start-button-text);
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.order-button--cancel {
+  background: var(--start-button-bg);
+}
+
+.order-button--cancel:active {
+  background: var(--start-button-bg-active);
+}
+
+.order-button--confirm {
+  background: var(--menu-confirm-bg);
+}
+
+.order-button--confirm:active:not(:disabled) {
+  background: var(--menu-confirm-bg-active);
+}
+
+.order-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.order-button:disabled {
+  opacity: 0.45;
+}
+
+.order-button:focus-visible {
+  outline: 0.25rem solid var(--menu-text);
+  outline-offset: 0.2rem;
+}
+
+/* ---------- Modal "Faça sua escolha" ---------- */
+.size-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+}
+
+.size-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--menu-overlay);
+  animation: menu-backdrop-in 250ms ease-out both;
+}
+
+.size-modal__sheet {
+  position: relative;
+  display: grid;
+  gap: var(--menu-gap);
+  width: 100%;
+  padding: var(--menu-gap);
+  border-radius: calc(var(--menu-radius) * 1.5) calc(var(--menu-radius) * 1.5) 0 0;
+  background: var(--menu-surface);
+  animation: menu-sheet-up 350ms ease-out both;
+}
+
+.size-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--menu-gap);
+}
+
+.size-modal__title {
+  margin: 0;
+  font-size: var(--menu-title-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.size-modal__cancel {
+  flex: 0 0 auto;
+  min-height: var(--menu-category-height);
+}
+
+.size-modal__options {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: var(--menu-gap);
+  margin: 0;
+  padding: 0 0 var(--menu-gap);
+  list-style: none;
+}
+
+.size-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: var(--menu-radius);
+  color: var(--menu-text);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease;
+}
+
+.size-option:active {
+  transform: scale(0.94);
+}
+
+.size-option:focus-visible {
+  outline: 0.25rem solid var(--start-button-bg);
+  outline-offset: 0.15rem;
+}
+
+.size-option__icon {
+  display: grid;
+  place-items: center;
+  width: var(--menu-size-icon);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.size-option__pizza {
+  width: 100%;
+  height: auto;
+}
+
+.size-option[data-size="media"] .size-option__pizza {
+  width: 72%;
+}
+
+/* Meio a meio: só a metade direita da pizza, a outra fica vazia. */
+.size-option[data-size="meio"] .size-option__icon {
+  background: var(--menu-size-empty);
+}
+
+.size-option[data-size="meio"] .size-option__pizza {
+  clip-path: inset(0 0 0 50%);
+}
+
+.size-option__label {
+  font-size: var(--menu-category-font);
+  font-weight: 800;
+}
+
+.size-option__price {
+  font-size: var(--menu-card-price-size);
+  font-weight: 700;
+}
+
+/* ---------- Animações ---------- */
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes menu-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-logo,
+  .product-card,
+  .size-modal__backdrop,
+  .size-modal__sheet {
+    animation: none;
+  }
+
+  .menu-category,
+  .product-card,
+  .order-button,
+  .size-option {
+    transition: none;
+  }
+}

@@ -9,10 +9,11 @@
 .choice-screen {
   /* Decorações (~25% menores que as da tela inicial) */
   --choice-tomato-factor: 73;
-  --choice-leaf-factor: 230;
+  --choice-leaf-factor: 500;
 
   /* Cores */
   --choice-card-bg: #ffffff;
+  --choice-card-bg-hover: #f0f0f0;
   --choice-card-text: #111111;
   --choice-title-color: #ffffff;
   --choice-title-stroke-color: #000000;
@@ -20,11 +21,12 @@
   /* Dimensões */
   --choice-title-size: clamp(1.75rem, calc(var(--u) * 7), 4.5rem);
   --choice-title-stroke: clamp(0.25rem, calc(var(--u) * 1), 0.75rem);
-  --choice-card-width: clamp(9rem, calc(var(--u) * 30), 22rem);
+  --choice-card-width: clamp(9rem, calc(var(--u) * 33), 22rem);
   --choice-card-gap: clamp(0.75rem, calc(var(--u) * 4), 2.5rem);
-  --choice-card-padding: clamp(0.75rem, calc(var(--u) * 2.5), 1.75rem);
+  --choice-card-padding: clamp(1rem, calc(var(--u) * 3), 2rem);
   --choice-card-title-size: clamp(0.9rem, calc(var(--u) * 2.4), 1.6rem);
   --choice-card-image-width: 72%;
+
 
   /* Estilo */
   --choice-card-radius: 1.25rem;
@@ -48,7 +50,7 @@
 @media (orientation: landscape) {
   .choice-screen {
     --choice-tomato-factor: 68;
-    --choice-leaf-factor: 90;
+    --choice-leaf-factor: 150;
   }
 }
 
@@ -112,13 +114,13 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 150ms ease,
-    box-shadow 150ms ease;
+    background-color 250ms,
+    box-shadow 150ms;
   animation: start-rise var(--start-anim-duration) ease-out both;
 }
 
 .choice-card:hover {
-  transform: translateY(-0.25rem);
+  background-color: var(--choice-card-bg-hover);
 }
 
 .choice-card:active {

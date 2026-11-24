@@ -28,7 +28,7 @@
   /* Quanto de cada imagem sai da tela (proporção do próprio tamanho).
      Quanto mais negativo, mais a imagem fica para fora. */
   --start-tomato-offset: -0.289;
-  --start-leaf-offset: -0.1099;
+  --start-leaf-offset: -0.11;
 
   /* Dimensões */
   --start-logo-width: clamp(
@@ -84,13 +84,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-montserrat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-montserrat);
 }
 
 /* ===== Componentes da tela inicial ===== */
@@ -133,7 +132,6 @@ body {
     border-radius: var(--start-button-radius);
     background: var(--start-button-bg);
     color: var(--start-button-text);
-    font-family: var(--font-sans);
     font-size: var(--start-button-font-size);
     font-weight: 800;
     line-height: 1.15;
