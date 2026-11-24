@@ -11,7 +11,7 @@ export function MenuHeader() {
       <LeavesDecoration />
       <Image
         src="/images/logo.svg"
-        alt="Pizza&Co"
+        alt="PizzaCo"
         width={1200}
         height={500}
         priority

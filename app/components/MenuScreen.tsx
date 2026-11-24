@@ -13,6 +13,7 @@ import {
   type Product,
   type SizeOption,
 } from "../menu-data";
+import { CancelOrderModal } from "./CancelOrderModal";
 import { CategoryList } from "./CategoryList";
 import { MenuHeader } from "./MenuHeader";
 import { OrderBar } from "./OrderBar";
@@ -30,6 +31,7 @@ export function MenuScreen({ orderType }: MenuScreenProps) {
   const [categoryId, setCategoryId] = useState<CategoryId>(DEFAULT_CATEGORY_ID);
   const [pendingProduct, setPendingProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [isCancelOpen, setIsCancelOpen] = useState(false);
 
   const activeCategory =
     CATEGORIES.find((category) => category.id === categoryId) ?? CATEGORIES[0];
@@ -83,7 +85,7 @@ export function MenuScreen({ orderType }: MenuScreenProps) {
     setPendingProduct(null);
   };
 
-  const handleCancelOrder = () => {
+  const handleConfirmCancel = () => {
     setCart([]);
     router.push("/");
   };
@@ -122,9 +124,16 @@ export function MenuScreen({ orderType }: MenuScreenProps) {
         label={ORDER_TYPE_LABELS[orderType]}
         items={cart}
         total={total}
-        onCancel={handleCancelOrder}
+        onCancel={() => setIsCancelOpen(true)}
         onConfirm={() => router.push("/forma-pagamento")}
       />
+
+      {isCancelOpen && (
+        <CancelOrderModal
+          onConfirm={handleConfirmCancel}
+          onDismiss={() => setIsCancelOpen(false)}
+        />
+      )}
 
       {pendingProduct && (
         <SizeModal
