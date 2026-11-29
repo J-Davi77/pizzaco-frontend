@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -87,9 +103,7 @@
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background: var(--background);
+  background: var(--start-bg);
   color: var(--foreground);
   font-family: var(--font-montserrat);
 }
