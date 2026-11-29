@@ -88,6 +88,7 @@
     #000 calc(100% - var(--order-fade)),
     transparent
   );
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .order-item {
@@ -100,6 +101,7 @@
   background: var(--menu-surface);
   box-shadow: var(--menu-card-shadow);
   animation: menu-fade 350ms ease-out both;
+  min-width: 0;
 }
 
 .order-item__thumb {
@@ -138,6 +140,7 @@
 .order-item__actions {
   display: grid;
   gap: calc(var(--order-item-padding) * 0.6);
+  min-width: 0;
 }
 
 .order-item__button {
@@ -193,9 +196,8 @@
   text-decoration: none;
 }
 
-.order-button--back {
-  background: var(--start-bg);
-  color: var(--menu-text);
+.order-screen a.order-button.order-button--back {
+  background: color-mix(in srgb, var(--start-bg) 80%, black);
 }
 
 .order-button--back:active {
@@ -210,4 +212,16 @@
   .order-item__button {
     transition: none;
   }
+}
+
+/* Corta o problema do conteúdo passando da borda direita */
+.order-main {
+  box-sizing: border-box;
+}
+
+/* Voltar ao cardápio: mesmo amarelo, mais escuro, texto escuro */
+
+/* Fonte menor nos botões do rodapé */
+.order-screen .order-button {
+  font-size: clamp(0.8rem, calc(var(--u) * 3.2), 1.6rem);
 }

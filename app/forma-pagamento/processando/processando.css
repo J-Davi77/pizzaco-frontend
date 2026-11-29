@@ -1,0 +1,99 @@
+/* Tela "Pagamento sendo processado" (usa as variáveis do cardapio.css) */
+.processing-screen {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--menu-surface);
+}
+
+.processing-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Faixa cinza que sobe um pouco por cima do cabeçalho amarelo. */
+.processing-label {
+  position: relative;
+  z-index: 1;
+  margin: calc(var(--menu-card-radius) * -1) 0 0;
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.8);
+  border-radius: var(--menu-card-radius) var(--menu-card-radius) 0 0;
+  background: var(--menu-label-bg);
+  color: var(--menu-label-text);
+  font-size: var(--menu-label-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.processing-body {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 6);
+  box-sizing: border-box;
+  padding: 0 var(--menu-pad-x);
+}
+
+.processing-title {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(1rem, calc(var(--u) * 4.2), 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.processing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--menu-gap);
+  box-sizing: border-box;
+  width: min(100%, 40rem);
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  border-radius: calc(var(--menu-card-radius) * 1.5);
+  background: var(--menu-surface);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 20%);
+  text-align: center;
+}
+
+.processing-card__text {
+  margin: 0;
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.processing-spinner {
+  width: clamp(3rem, calc(var(--u) * 14), 8rem);
+  aspect-ratio: 1;
+  border: clamp(0.25rem, calc(var(--u) * 1.4), 0.7rem) solid var(--menu-label-bg);
+  border-top-color: var(--start-button-bg);
+  border-radius: 50%;
+  animation: processing-spin 900ms linear infinite;
+}
+
+@keyframes processing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Botão Retornar: centralizado, sem esticar a largura toda. */
+.processing-screen .order-bar__actions {
+  justify-content: center;
+}
+
+.processing-screen a.order-button {
+  display: flex;
+  flex: 0 1 50%;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .processing-spinner {
+    animation-duration: 2.5s;
+  }
+}

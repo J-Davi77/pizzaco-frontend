@@ -96,6 +96,10 @@
   animation-delay: 450ms;
 }
 
+.choice-list > li:nth-child(3) .choice-card {
+  animation-delay: 600ms;
+}
+
 .choice-card {
   display: flex;
   text-decoration: none;

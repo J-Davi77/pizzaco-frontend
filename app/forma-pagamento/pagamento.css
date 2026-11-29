@@ -1,0 +1,56 @@
+/* Telas individuais de pagamento (PIX, débito, crédito).
+   Reaproveita as classes .processing-* de processando/processando.css. */
+
+/* O título precisa de mais largura para quebrar em duas linhas. */
+.processing-title.pay-title {
+  max-width: 22ch;
+}
+
+.pay-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  box-sizing: border-box;
+  width: min(100%, 40rem);
+  padding: calc(var(--u) * 5) calc(var(--u) * 4);
+  border-radius: calc(var(--menu-card-radius) * 1.5);
+  background: var(--menu-surface);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 20%);
+}
+
+.pay-card__method {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--menu-gap) * 0.5);
+}
+
+.pay-card__icon {
+  width: clamp(4rem, calc(var(--u) * 20), 10rem);
+  height: auto;
+}
+
+.pay-card__label {
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.pay-card__status {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--menu-gap) * 0.5);
+  text-align: center;
+}
+
+.pay-card__qr {
+  width: clamp(6rem, calc(var(--u) * 30), 14rem);
+  height: auto;
+}
+
+.pay-card__text {
+  margin: 0;
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+  line-height: 1.2;
+}

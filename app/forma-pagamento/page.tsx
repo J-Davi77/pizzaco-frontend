@@ -37,7 +37,7 @@ export default function FormaPagamentoPage() {
             {TYPES.map(({ id, title, imageSrc }) => (
               <li key={id}>
                 <TypeCard
-                  href="{id}"
+                  href={`/forma-pagamento/${id}`}
                   title={title}
                   imageSrc={imageSrc}
                 />

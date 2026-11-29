@@ -1,0 +1,137 @@
+/* =====================================================================
+   Tela final (/finalizado)
+   Reaproveita do globals.css: --u, --start-* (cores do botão),
+   .start-screen / .start-content / .start-logo / .start-decor e o
+   keyframe start-pop. As variáveis abaixo ficam escopadas em .done-screen.
+   ===================================================================== */
+
+.done-screen {
+  /* Cores */
+  --done-text-color: #ffffff;
+  --done-stroke-color: #000000;
+  --done-line-color: #000000;
+
+  /* Dimensões */
+  --done-label-size: clamp(1.25rem, calc(var(--u) * 6), 3.6rem);
+  --done-label-stroke: clamp(0.2rem, calc(var(--u) * 1), 0.6rem);
+  --done-number-size: clamp(3.5rem, calc(var(--u) * 20), 12rem);
+  --done-number-stroke: clamp(0.3rem, calc(var(--u) * 1.8), 1rem);
+  --done-line-width: calc(var(--u) * 60);
+  --done-line-thickness: clamp(1px, calc(var(--u) * 0.3), 3px);
+  --done-gap: calc(var(--u) * 1.5);
+
+  /* Botão */
+  --done-button-height: clamp(1.75rem, calc(var(--u) * 7.2), 5rem);
+  --done-button-font: clamp(0.8rem, calc(var(--u) * 3.2), 1.6rem);
+  --done-button-radius: clamp(0.4rem, calc(var(--u) * 2), 1rem);
+  --done-footer-gap: calc(var(--u) * 3);
+}
+
+/* Landscape: a altura é o limite da unidade base, então tudo encolhe um
+   pouco para o conteúdo e o botão caberem sem se sobrepor. */
+@media (orientation: landscape) {
+  .done-screen {
+    --done-label-size: clamp(1.25rem, calc(var(--u) * 5), 3rem);
+    --done-number-size: clamp(3.5rem, calc(var(--u) * 15), 9rem);
+    --done-gap: calc(var(--u) * 1);
+  }
+}
+
+/* Coluna: conteúdo no meio (ocupa o espaço que sobra) e botão embaixo,
+   sem sobrepor. O seletor duplo garante que ganhe do .start-screen. */
+.start-screen.done-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100dvh;
+}
+
+.start-screen.done-screen .start-content {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  justify-content: center;
+}
+
+.done-label,
+.done-number {
+  margin: 0;
+  color: var(--done-text-color);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  paint-order: stroke fill;
+}
+
+.done-label {
+  font-size: var(--done-label-size);
+  -webkit-text-stroke: var(--done-label-stroke) var(--done-stroke-color);
+}
+
+.done-number {
+  margin-top: var(--done-gap);
+  font-size: var(--done-number-size);
+  -webkit-text-stroke: var(--done-number-stroke) var(--done-stroke-color);
+  animation: start-pop var(--start-anim-duration) 150ms
+    cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.done-divider {
+  width: min(100%, var(--done-line-width));
+  height: var(--done-line-thickness);
+  margin: var(--done-gap) 0;
+  background: var(--done-line-color);
+}
+
+/* Botão fica no fim da coluna, com respiro em cima e embaixo. */
+.done-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: var(--done-footer-gap) 0;
+}
+
+.done-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--done-button-height);
+  padding: 0.25rem calc(var(--u) * 4);
+  border-radius: var(--done-button-radius);
+  background: var(--start-button-bg);
+  color: var(--start-button-text);
+  font-size: var(--done-button-font);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.done-button:active {
+  background: var(--start-button-bg-active);
+  transform: scale(0.96);
+}
+
+.done-button:focus-visible {
+  outline: 0.25rem solid var(--done-stroke-color);
+  outline-offset: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-number {
+    animation: none;
+  }
+
+  .done-button {
+    transition: none;
+  }
+}
