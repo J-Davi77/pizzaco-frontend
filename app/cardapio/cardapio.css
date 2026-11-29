@@ -69,7 +69,7 @@
   --menu-card-radius: clamp(0.5rem, calc(var(--u) * 3), 1.5rem);
   --menu-card-name-size: clamp(0.7rem, calc(var(--u) * 2.6), 1.6rem);
   --menu-card-price-size: clamp(0.65rem, calc(var(--u) * 2.2), 1.4rem);
-  --menu-card-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+  --menu-card-shadow: 2px 4px 12px rgba(0 0 0 / 20%);
   --menu-fade: clamp(1.5rem, calc(var(--u) * 6), 4rem);
 
   /* Barra "Seu Pedido" */
