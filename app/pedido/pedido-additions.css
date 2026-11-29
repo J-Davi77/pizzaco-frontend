@@ -1,0 +1,10 @@
+/* COLE NO FINAL DO SEU app/pedido/pedido.css (mensagem de erro ao enviar o pedido). */
+
+.order-error {
+  margin: 0 0 var(--menu-bar-gap);
+  color: var(--start-button-bg);
+  text-align: center;
+  font-size: var(--order-action-font);
+  font-weight: 800;
+  line-height: 1.2;
+}

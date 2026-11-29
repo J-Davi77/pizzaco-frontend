@@ -2,20 +2,26 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
-import {
-  SIZE_OPTIONS,
-  formatPrice,
-  type Product,
-  type SizeOption,
-} from "../menu-data";
+import { formatPrice } from "@/lib/format";
+import { priceForSize } from "@/lib/pricing";
+import type { SizeOption } from "@/lib/types";
 
 type SizeModalProps = {
-  product: Product;
+  image: string;
+  /** Preço base do produto (centavos), antes do fator de tamanho. */
+  basePrice: number;
+  sizes: readonly SizeOption[];
   onSelect: (size: SizeOption) => void;
   onCancel: () => void;
 };
 
-export function SizeModal({ product, onSelect, onCancel }: SizeModalProps) {
+export function SizeModal({
+  image,
+  basePrice,
+  sizes,
+  onSelect,
+  onCancel,
+}: SizeModalProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onCancel();
@@ -49,7 +55,7 @@ export function SizeModal({ product, onSelect, onCancel }: SizeModalProps) {
         </div>
 
         <ul className="size-modal__options">
-          {SIZE_OPTIONS.map((size) => (
+          {sizes.map((size) => (
             <li key={size.id}>
               <button
                 type="button"
@@ -59,7 +65,7 @@ export function SizeModal({ product, onSelect, onCancel }: SizeModalProps) {
               >
                 <span className="size-option__icon">
                   <Image
-                    src={product.image}
+                    src={image}
                     alt=""
                     aria-hidden="true"
                     width={400}
@@ -69,7 +75,7 @@ export function SizeModal({ product, onSelect, onCancel }: SizeModalProps) {
                 </span>
                 <span className="size-option__label">{size.label}</span>
                 <span className="size-option__price">
-                  {formatPrice(Math.round(product.price * size.priceFactor))}
+                  {formatPrice(priceForSize(basePrice, size))}
                 </span>
               </button>
             </li>

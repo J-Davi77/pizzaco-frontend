@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   LeavesDecoration,
   TomatoesDecoration,
-} from "./components/Decorations";
+} from "@/components/shared/Decorations";
 
 export default function Home() {
   return (

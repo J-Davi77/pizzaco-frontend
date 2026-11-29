@@ -1,29 +1,18 @@
 import "./tipo-pedido.css";
 import Image from "next/image";
-import { LeavesDecoration, TomatoesDecoration } from "../components/Decorations";
-import { TypeCard } from "../components/TypeCard";
+import { LeavesDecoration, TomatoesDecoration } from "@/components/shared/Decorations";
+import { TypeCard } from "@/components/tipo-pedido/TypeCard";
+import type { OrderType } from "@/lib/types";
 
-type OrderType = {
-  id: string;
+type OrderTypeOption = {
+  id: OrderType;
   title: string;
   imageSrc: string;
-  href: string;
 };
 
-// Ajuste os destinos conforme o fluxo do pedido.
-const ORDER_TYPES: readonly OrderType[] = [
-  {
-    id: "local",
-    title: "Para Comer aqui",
-    imageSrc: "/images/pizza.svg",
-    href: "/cardapio?tipo=local",
-  },
-  {
-    id: "viagem",
-    title: "Para Levar",
-    imageSrc: "/images/caixa.svg",
-    href: "/cardapio?tipo=viagem",
-  },
+const ORDER_TYPES: readonly OrderTypeOption[] = [
+  { id: "local", title: "Para Comer aqui", imageSrc: "/images/pizza.svg" },
+  { id: "viagem", title: "Para Levar", imageSrc: "/images/caixa.svg" },
 ];
 
 export default function TipoPedidoPage() {
@@ -45,9 +34,14 @@ export default function TipoPedidoPage() {
         <h1 className="choice-title">Escolha</h1>
 
         <ul className="choice-list">
-          {ORDER_TYPES.map(({ id, title, imageSrc, href }) => (
+          {ORDER_TYPES.map(({ id, title, imageSrc }) => (
             <li key={id}>
-              <TypeCard href={href} title={title} imageSrc={imageSrc} />
+              <TypeCard
+                href="/cardapio"
+                title={title}
+                imageSrc={imageSrc}
+                orderType={id}
+              />
             </li>
           ))}
         </ul>

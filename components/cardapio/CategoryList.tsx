@@ -1,9 +1,9 @@
-import type { Category, CategoryId } from "../menu-data";
+import type { Category } from "@/lib/types";
 
 type CategoryListProps = {
   categories: readonly Category[];
-  activeId: CategoryId;
-  onSelect: (id: CategoryId) => void;
+  activeId: string;
+  onSelect: (id: string) => void;
 };
 
 export function CategoryList({

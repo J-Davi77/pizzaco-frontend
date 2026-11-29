@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { formatPrice, type Product } from "../menu-data";
+import { formatPrice } from "@/lib/format";
+import type { Product } from "@/lib/types";
 
 type ProductCardProps = {
   product: Product;

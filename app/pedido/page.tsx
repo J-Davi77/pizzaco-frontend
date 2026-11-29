@@ -1,6 +1,7 @@
-export default function Pedido() {
-    return (
-        <div className="flex flex-col items-center justify-center h-full">
-        </div>
-    );
+import "../cardapio/cardapio.css";
+import "./pedido.css";
+import { OrderScreen } from "@/components/pedido/OrderScreen";
+
+export default function PedidoPage() {
+  return <OrderScreen />;
 }

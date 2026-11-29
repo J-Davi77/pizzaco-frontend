@@ -1,4 +1,5 @@
-import { formatPrice, type CartItem } from "../menu-data";
+import { formatPrice } from "@/lib/format";
+import type { CartItem } from "@/lib/types";
 
 type OrderBarProps = {
   label: string;

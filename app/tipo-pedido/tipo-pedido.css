@@ -9,7 +9,7 @@
 .choice-screen {
   /* Decorações (~25% menores que as da tela inicial) */
   --choice-tomato-factor: 73;
-  --choice-leaf-factor: 500;
+  --choice-leaf-factor: 120;
 
   /* Cores */
   --choice-card-bg: #ffffff;
@@ -98,6 +98,7 @@
 
 .choice-card {
   display: flex;
+  text-decoration: none;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;

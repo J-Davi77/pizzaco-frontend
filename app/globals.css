@@ -21,14 +21,14 @@
   --start-logo-factor: 62;
   --start-button-factor: 52;
   --start-tomato-factor: 97;
-  --start-leaf-factor: 310;
+  --start-leaf-factor: 150;
   /* Teto compartilhado das decorações em telas grandes */
   --start-decor-max: 200rem;
 
   /* Quanto de cada imagem sai da tela (proporção do próprio tamanho).
      Quanto mais negativo, mais a imagem fica para fora. */
   --start-tomato-offset: -0.289;
-  --start-leaf-offset: -0.11;
+  --start-leaf-offset: -0.35;
 
   /* Dimensões */
   --start-logo-width: clamp(
@@ -126,6 +126,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
     width: var(--start-button-width);
     min-height: var(--start-button-height);
     padding: 0.75rem 1.25rem;

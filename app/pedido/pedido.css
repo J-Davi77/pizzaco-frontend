@@ -1,0 +1,213 @@
+/* =====================================================================
+   Tela de pedido (/pedido)
+   Importada junto com o cardapio.css (a página faz os dois imports),
+   então reaproveita: .menu-screen, .menu-header, .order-bar*, .order-button*
+   e o modal de tamanhos. As variáveis abaixo ficam escopadas em
+   .order-screen e usam as do .menu-screen (--u, --menu-*).
+   ===================================================================== */
+
+.order-screen {
+  /* Cores */
+  --order-subtitle-color: #7d838c;
+  --order-detail-color: #6b7078;
+
+  /* Área principal */
+  --order-pad-x: calc(var(--u) * 6);
+  --order-pad-top: calc(var(--u) * 5);
+  --order-gap: calc(var(--u) * 3);
+  --order-fade: clamp(1.5rem, calc(var(--u) * 6), 4rem);
+  --order-title-size: clamp(1.25rem, calc(var(--u) * 6), 3.6rem);
+  --order-subtitle-size: clamp(0.8rem, calc(var(--u) * 3), 1.7rem);
+
+  /* Itens */
+  --order-item-padding: clamp(0.5rem, calc(var(--u) * 3), 1.5rem);
+  --order-item-radius: clamp(0.6rem, calc(var(--u) * 3), 1.5rem);
+  --order-thumb-size: clamp(3.5rem, calc(var(--u) * 17), 9rem);
+  --order-name-size: clamp(0.9rem, calc(var(--u) * 3.6), 2rem);
+  --order-detail-size: clamp(0.75rem, calc(var(--u) * 2.8), 1.5rem);
+  --order-action-height: clamp(2.5rem, calc(var(--u) * 7.5), 4.5rem);
+  --order-action-font: clamp(0.7rem, calc(var(--u) * 2.8), 1.5rem);
+}
+
+/* ---------- Área principal ---------- */
+.order-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--order-gap);
+  width: min(100%, 64rem);
+  min-height: 0;
+  margin-inline: auto;
+  padding: var(--order-pad-top) var(--order-pad-x) 0;
+}
+
+.order-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--order-gap);
+}
+
+.order-title {
+  margin: 0;
+  font-size: var(--order-title-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.order-subtitle {
+  margin: 0;
+  color: var(--order-subtitle-color);
+  font-size: var(--order-subtitle-size);
+  font-weight: 700;
+}
+
+.order-empty {
+  margin: auto;
+  color: var(--menu-empty-color);
+  text-align: center;
+  font-size: var(--menu-order-font);
+  font-weight: 800;
+}
+
+/* ---------- Lista de itens ---------- */
+.order-list {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--order-gap);
+  min-height: 0;
+  /* margem negativa + padding: espaço para a sombra sem ser cortada. */
+  margin: -0.25rem;
+  padding: 0.25rem 0.25rem var(--order-fade);
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--order-fade)),
+    transparent
+  );
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: var(--order-thumb-size) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--order-item-padding);
+  padding: var(--order-item-padding);
+  border-radius: var(--order-item-radius);
+  background: var(--menu-surface);
+  box-shadow: var(--menu-card-shadow);
+  animation: menu-fade 350ms ease-out both;
+}
+
+.order-item__thumb {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.order-item__image {
+  object-fit: contain;
+}
+
+.order-item__info {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.order-item__name {
+  font-size: var(--order-name-size);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.order-item__detail {
+  color: var(--order-detail-color);
+  font-size: var(--order-detail-size);
+  font-weight: 700;
+}
+
+.order-item__price {
+  font-size: var(--order-name-size);
+  font-weight: 800;
+}
+
+.order-item__actions {
+  display: grid;
+  gap: calc(var(--order-item-padding) * 0.6);
+}
+
+.order-item__button {
+  min-height: var(--order-action-height);
+  padding: 0.25rem calc(var(--u) * 3);
+  border-radius: var(--menu-category-radius);
+  background: var(--menu-category-bg);
+  color: var(--menu-text);
+  font-family: var(--font-sans);
+  font-size: var(--order-action-font);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: var(--menu-card-shadow);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease;
+}
+
+.order-item__button--danger {
+  background: var(--start-button-bg);
+  color: var(--start-button-text);
+}
+
+.order-item__button:active {
+  transform: scale(0.96);
+}
+
+.order-item__button:focus-visible {
+  outline: 0.2rem solid var(--menu-text);
+  outline-offset: 0.15rem;
+}
+
+/* Telas muito estreitas: os botões descem para uma linha própria. */
+@media (max-width: 24rem) {
+  .order-item {
+    grid-template-columns: var(--order-thumb-size) minmax(0, 1fr);
+  }
+
+  .order-item__actions {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+  }
+}
+
+/* ---------- Rodapé (reaproveita .order-bar) ---------- */
+/* Link com a aparência dos botões da barra. */
+.order-screen a.order-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.order-button--back {
+  background: var(--start-bg);
+  color: var(--menu-text);
+}
+
+.order-button--back:active {
+  filter: brightness(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-item {
+    animation: none;
+  }
+
+  .order-item__button {
+    transition: none;
+  }
+}
