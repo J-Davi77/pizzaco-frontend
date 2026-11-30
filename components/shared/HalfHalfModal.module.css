@@ -1,0 +1,247 @@
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 55%);
+  animation: halfHalfFade 200ms ease-out both;
+}
+
+.dialog {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 34rem);
+  max-height: min(90dvh, 48rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #ffffff;
+  color: #171717;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 25%);
+  animation: halfHalfSlide 250ms ease-out both;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: #666666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.closeButton {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #f1f1f1;
+  color: #333333;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.flavors {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label,
+.sizeSection h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.field select {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d5d5d5;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: #171717;
+  font: inherit;
+}
+
+.field select:focus-visible {
+  outline: 2px solid #2f8f5b;
+  outline-offset: 2px;
+}
+
+.separator {
+  display: grid;
+  place-items: center;
+  color: #2f8f5b;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.sizeSection {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sizeSection h3 {
+  margin: 0;
+}
+
+.sizeOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sizeButton {
+  min-height: 3.2rem;
+  padding: 0.75rem;
+  border: 2px solid #dddddd;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #333333;
+  font-weight: 800;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.sizeButtonActive {
+  border-color: #2f8f5b;
+  background: #edf7f0;
+  color: #236b43;
+}
+
+.priceArea {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #fffbe3;
+}
+
+.priceArea span {
+  color: #555555;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.priceArea strong {
+  color: #236b43;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.priceArea small {
+  color: #666666;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 0.75rem;
+}
+
+.cancelButton,
+.confirmButton {
+  min-height: 3.2rem;
+  padding: 0.75rem;
+  border-radius: 0.7rem;
+  font-weight: 800;
+}
+
+.cancelButton {
+  background: #eeeeee;
+  color: #333333;
+}
+
+.confirmButton {
+  background: #2f8f5b;
+  color: #ffffff;
+}
+
+.confirmButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.error {
+  margin: 0;
+  color: #a52b2b;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@keyframes halfHalfFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes halfHalfSlide {
+  from {
+    transform: translateY(2rem);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 600px) {
+  .overlay {
+    align-items: center;
+  }
+
+  .dialog {
+    border-radius: 1.25rem;
+  }
+
+  .flavors {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .separator {
+    min-height: 3.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog {
+    animation: none;
+  }
+
+  .sizeButton {
+    transition: none;
+  }
+}

@@ -1,14 +1,21 @@
+
 /**
- * Regras de apresentação das categorias, indexadas pelo slug (nome sem acento,
- * minúsculo). O backend manda só os dados; o resto é decisão de interface.
+ * Regras de apresentação das categorias, indexadas pelo slug.
  */
 
 export const DEFAULT_CATEGORY_SLUG = "tradicionais";
 
-type CategoryPresentation = { heading: string; hasSizes: boolean };
+type CategoryPresentation = {
+  heading: string;
+  hasSizes: boolean;
+};
 
-export const CATEGORY_PRESENTATION: Record<string, CategoryPresentation> = {
+export const CATEGORY_PRESENTATION: Record<
+  string,
+  CategoryPresentation
+> = {
   especiais: { heading: "Pizzas", hasSizes: true },
+  especias: { heading: "Pizzas", hasSizes: true },
   tradicionais: { heading: "Pizzas", hasSizes: true },
   bebidas: { heading: "Bebidas", hasSizes: false },
   brotos: { heading: "Brotos", hasSizes: false },
@@ -17,11 +24,12 @@ export const CATEGORY_PRESENTATION: Record<string, CategoryPresentation> = {
 };
 
 /**
- * Ordem de exibição quando o banco não tem coluna `ordem`
- * (Bebidas por último). Slugs desconhecidos vão para o fim.
+ * Ordem de exibição das categorias.
+ * Slugs desconhecidos aparecem no final.
  */
 export const CATEGORY_SLUG_ORDER: readonly string[] = [
   "especiais",
+  "especias",
   "tradicionais",
   "brotos",
   "doces",

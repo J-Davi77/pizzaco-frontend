@@ -1,3 +1,4 @@
+
 import { env } from "@/lib/config/env";
 import {
   CATEGORY_PRESENTATION,
@@ -6,7 +7,6 @@ import {
 } from "@/lib/config/categories";
 import type {
   Category,
-  CrustType,
   Menu,
   OrderRequest,
   OrderResponse,
@@ -18,7 +18,6 @@ import type {
   PedidoCriadoDto,
   PedidoRequestDto,
   ProdutoDto,
-  TipoBordaDto,
 } from "./dto";
 
 const FALLBACK_IMAGE = "/images/pizza.svg";
@@ -33,103 +32,101 @@ export const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-/** "42.90" ou 42.9 -> 4290 */
-export const toCents = (value: number | string | null | undefined): number =>
-  Math.round(Number(value ?? 0) * 100);
-
-const isActive = (item: { ativo?: unknown }): boolean =>
-  item.ativo === undefined ||
-  item.ativo === true ||
-  item.ativo === 1 ||
-  item.ativo === "1";
+export const toCents = (
+  value: number | string | null | undefined,
+): number => Math.round(Number(value ?? 0) * 100);
 
 const resolveImageUrl = (image?: string | null): string => {
   if (!image) return FALLBACK_IMAGE;
-  if (/^(https?:)?\/\//.test(image) || image.startsWith("/")) return image;
+
+  if (/^(https?:)?\/\//.test(image) || image.startsWith("/")) {
+    return image;
+  }
+
   return env.assetsUrl ? `${env.assetsUrl}/${image}` : `/${image}`;
 };
 
 const toApiId = (id: string): number | string =>
   /^\d+$/.test(id) ? Number(id) : id;
 
-/* ---------- Cardápio: DTO -> domínio ---------- */
+/* ---------- Cardápio ---------- */
 
 const mapCategory = (dto: CategoriaDto): Category => {
-  const slug = slugify(dto.nome);
+  const slug = slugify(dto.name);
+
   const presentation = CATEGORY_PRESENTATION[slug] ?? {
-    heading: dto.nome,
+    heading: dto.name,
     hasSizes: false,
   };
 
   return {
     id: String(dto.id),
     slug,
-    label: dto.nome,
+    label: dto.name,
     ...presentation,
   };
 };
 
 const mapProduct = (dto: ProdutoDto): Product => ({
   id: String(dto.id),
-  categoryId: String(dto.categoria_id),
-  name: dto.nome,
-  price: toCents(dto.preco),
-  image: resolveImageUrl(dto.imagem),
+  categoryId: String(dto.categoryId),
+  name: dto.name,
+  price: toCents(dto.price),
+  image: resolveImageUrl(dto.image),
 });
 
-const mapCrust = (dto: TipoBordaDto): CrustType => ({
-  id: String(dto.id),
-  name: dto.nome,
-  extraPrice: toCents(dto.preco_adicional),
-});
+const sortCategories = (
+  categories: CategoriaDto[],
+): CategoriaDto[] =>
+  [...categories].sort((a, b) => {
+    const indexA = CATEGORY_SLUG_ORDER.indexOf(slugify(a.name));
+    const indexB = CATEGORY_SLUG_ORDER.indexOf(slugify(b.name));
 
-const sortCategories = (categorias: CategoriaDto[]): CategoriaDto[] => {
-  const hasExplicitOrder = categorias.every(
-    (categoria) =>
-      categoria.ordem != null && Number.isFinite(Number(categoria.ordem)),
-  );
-
-  const orderOf = (categoria: CategoriaDto): number => {
-    if (hasExplicitOrder) return Number(categoria.ordem);
-    const index = CATEGORY_SLUG_ORDER.indexOf(slugify(categoria.nome));
-    return index === -1 ? CATEGORY_SLUG_ORDER.length : index;
-  };
-
-  return [...categorias].sort((a, b) => orderOf(a) - orderOf(b));
-};
+    return (
+      (indexA === -1 ? CATEGORY_SLUG_ORDER.length : indexA) -
+      (indexB === -1 ? CATEGORY_SLUG_ORDER.length : indexB)
+    );
+  });
 
 export const mapMenu = (dto: CardapioDto): Menu => {
-  const categories = sortCategories(dto.categorias.filter(isActive)).map(
-    mapCategory,
-  );
+  const categories = sortCategories(dto.categories).map(mapCategory);
 
   const defaultCategory =
-    categories.find((category) => category.slug === DEFAULT_CATEGORY_SLUG) ??
-    categories[0];
+    categories.find(
+      (category) => category.slug === DEFAULT_CATEGORY_SLUG,
+    ) ?? categories[0];
 
   return {
     categories,
-    products: dto.produtos.filter(isActive).map(mapProduct),
-    crusts: dto.tipos_borda.map(mapCrust),
+    products: dto.products
+      .filter((product) => product.available)
+      .map(mapProduct),
     defaultCategoryId: defaultCategory?.id ?? "",
   };
 };
 
-/* ---------- Pedido: domínio -> DTO e DTO -> domínio ---------- */
+/* ---------- Pedidos ---------- */
 
 export const toPedidoRequestDto = (
   request: OrderRequest,
 ): PedidoRequestDto => ({
-  tipo: request.orderType,
-  chave_idempotencia: request.idempotencyKey,
-  itens: request.items.map((item) => ({
-    produto_id: toApiId(item.productId),
-    tamanho: item.sizeId ?? null,
-    quantidade: item.quantity,
+  items: request.items.map((item) => ({
+    productId: toApiId(item.productId),
+    ...(item.secondaryProductId
+      ? {
+          secondaryProductId: toApiId(item.secondaryProductId),
+        }
+      : {}),
+    ...(item.sizeId ? { sizeId: item.sizeId } : {}),
+    quantity: item.quantity,
   })),
 });
 
-export const mapOrderResponse = (dto: PedidoCriadoDto): OrderResponse => ({
+export const mapOrderResponse = (
+  dto: PedidoCriadoDto,
+): OrderResponse => ({
   id: String(dto.id),
+  password: String(dto.password),
+  status: String(dto.status),
   total: toCents(dto.total),
 });

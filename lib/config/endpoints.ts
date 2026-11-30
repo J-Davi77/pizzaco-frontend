@@ -1,7 +1,8 @@
-/** Caminhos relativos a NEXT_PUBLIC_API_URL. Ajuste aqui se o backend usar outros nomes. */
+/** Caminhos relativos a NEXT_PUBLIC_API_URL. */
 export const ENDPOINTS = {
-  /** GET: categorias, produtos e tipos de borda em uma única resposta. */
-  menu: "cardapio.php",
-  /** POST: cria o pedido. */
-  orders: "pedidos.php",
+  categories: "v1/categories",
+  products: "v1/products",
+  edgeTypes: "v1/edge-types",
+  orders: "v1/orders",
 } as const;
+

@@ -1,15 +1,30 @@
+
 import { env } from "@/lib/config/env";
 import { ENDPOINTS } from "@/lib/config/endpoints";
 import type { Menu } from "@/lib/types";
-import type { CardapioDto } from "./dto";
+import type {
+  CardapioDto,
+  CategoriaDto,
+  ProdutoDto,
+} from "./dto";
 import { apiRequest } from "./http";
 import { mapMenu } from "./mappers";
 import { mockCardapio } from "./mock";
 
 export async function fetchMenu(): Promise<Menu> {
-  const dto = env.useMockApi
-    ? await mockCardapio()
-    : await apiRequest<CardapioDto>(ENDPOINTS.menu);
+  if (env.useMockApi) {
+    return mapMenu(await mockCardapio());
+  }
 
-  return mapMenu(dto);
+  const [categories, products] = await Promise.all([
+    apiRequest<CategoriaDto[]>(ENDPOINTS.categories),
+    apiRequest<ProdutoDto[]>(ENDPOINTS.products),
+  ]);
+
+  const menu: CardapioDto = {
+    categories,
+    products,
+  };
+
+  return mapMenu(menu);
 }

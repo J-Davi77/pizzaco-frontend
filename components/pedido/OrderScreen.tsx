@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -11,7 +12,7 @@ import {
   changeItemSize,
   getCartTotal,
   removeItem,
-  setOrderId,
+  setOrderData,
   useCart,
   useIsClient,
 } from "@/lib/cart/store";
@@ -50,7 +51,10 @@ export function OrderScreen() {
 
     try {
       const order = await createOrder(buildOrderRequest());
-      setOrderId(order.id);
+
+      // Guarda o ID e a senha retornados pelo backend.
+      setOrderData(order.id, order.password);
+
       router.push("/forma-pagamento");
     } catch (error) {
       setSubmitError(
