@@ -34,7 +34,7 @@
   /* Folha: offsets mais negativos cortam mais a imagem, o que garante
      que o canto do cabeçalho fique todo coberto pela folha. */
   --menu-leaf-offset-x: -0.33;
-  --menu-leaf-offset-y: -0.325;
+  --menu-leaf-offset-y: -0.35;
 
   /* Cabeçalho */
   --menu-header-height: clamp(4rem, calc(var(--u) * 27.5), 18rem);
@@ -129,9 +129,9 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   height: var(--menu-header-height);
-  padding-left: var(--menu-logo-offset);
+  padding-left: 0;
   overflow: hidden;
   background: var(--start-bg);
 }
@@ -178,8 +178,6 @@
   container-type: inline-size;
   display: flex;
   align-items: center;
-  /* Altura fixa: se dependesse do tamanho da fonte, trocar para um título
-     longo (ex.: "Sobremesas") encolheria o box e moveria os botões. */
   height: var(--menu-title-size);
   margin-bottom: var(--menu-title-gap);
   padding-left: var(--menu-title-indent);

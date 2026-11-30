@@ -35,7 +35,7 @@ export default function FormaPagamentoPage() {
           className="start-logo"
         />
 
-        <h1 className="choice-title">Escolha o tipo de pagamento</h1>
+        <h1 className="choice-title">Escolha o pagamento</h1>
 
         <ul className="choice-list">
           {TYPES.map(({ id, title, imageSrc }) => (

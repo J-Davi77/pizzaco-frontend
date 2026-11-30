@@ -29,7 +29,6 @@ export const CATEGORY_PRESENTATION: Record<
  */
 export const CATEGORY_SLUG_ORDER: readonly string[] = [
   "especiais",
-  "especias",
   "tradicionais",
   "brotos",
   "doces",

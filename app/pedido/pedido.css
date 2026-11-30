@@ -1,11 +1,3 @@
-/* =====================================================================
-   Tela de pedido (/pedido)
-   Importada junto com o cardapio.css (a página faz os dois imports),
-   então reaproveita: .menu-screen, .menu-header, .order-bar*, .order-button*
-   e o modal de tamanhos. As variáveis abaixo ficam escopadas em
-   .order-screen e usam as do .menu-screen (--u, --menu-*).
-   ===================================================================== */
-
 .order-screen {
   /* Cores */
   --order-subtitle-color: #7d838c;
@@ -224,4 +216,14 @@
 /* Fonte menor nos botões do rodapé */
 .order-screen .order-button {
   font-size: clamp(0.8rem, calc(var(--u) * 3.2), 1.6rem);
+}
+
+
+.order-error {
+  margin: 0 0 var(--menu-bar-gap);
+  color: var(--start-button-bg);
+  text-align: center;
+  font-size: var(--order-action-font);
+  font-weight: 800;
+  line-height: 1.2;
 }
